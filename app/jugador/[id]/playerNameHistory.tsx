@@ -109,7 +109,7 @@ export default function PlayerNameHistory({ names }: { names: string[] }) {
           </div>
           <ul className="mt-3 flex flex-col gap-y-1.5">
             {names.map(name => (
-              <li key={name} className="break-words text-sm">
+              <li key={name} className="wrap-break-word text-sm">
                 {name}
               </li>
             ))}
