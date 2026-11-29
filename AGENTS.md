@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents working in this repository. (Claude Code users: see `CLAUDE.md`, which points here.)
+Guidance for AI coding agents working in this repository.
 
 ## Project Overview
 
