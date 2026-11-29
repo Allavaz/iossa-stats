@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import {
   getPlayer,
   getPlayerMatches,
+  getPlayerNames,
   getPlayerPositions,
   getPlayerScoredTeams,
   getPlayerTournaments,
@@ -38,6 +39,7 @@ export default async function Jugador(props) {
     steamInfo,
     teamsMostScored,
     player,
+    playerNames,
     playerPositions,
     playerTournaments,
     teamsMap
@@ -46,6 +48,7 @@ export default async function Jugador(props) {
     getSteamInfo([steamid]),
     getPlayerScoredTeams(steamid),
     getPlayer(steamid, "all"),
+    getPlayerNames(steamid),
     getPlayerPositions(steamid, temporadaActual()),
     getPlayerTournaments(steamid),
     getTeamsMap()
@@ -83,6 +86,7 @@ export default async function Jugador(props) {
         playerPositions={playerPositions}
         playerMatches={playerMatches}
         teamsMap={teamsMap}
+        nameHistory={playerNames.map(entry => entry.name)}
       />
       <div className="flex flex-wrap justify-center gap-4">
         <div className="max-w-xl grow overflow-x-auto">

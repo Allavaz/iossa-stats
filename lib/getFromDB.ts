@@ -4,6 +4,7 @@ import { ObjectId } from "mongodb";
 import { Match, Player } from "../types";
 import { buildTeamsMap, temporadaActual } from "../utils/Utils";
 import player from "./aggregations/player";
+import playerNames from "./aggregations/playerNames";
 import playerPositions from "./aggregations/playerPositions";
 import playerScoredTeams from "./aggregations/playerScoredTeams";
 import playerTournaments from "./aggregations/playerTournaments";
@@ -122,10 +123,7 @@ export async function getMatch(id: string, includeRaw = false) {
     const o_id = new ObjectId(id);
     let doc = await db
       .collection(process.env.DB_COLLECTION)
-      .findOne(
-        { _id: o_id },
-        includeRaw ? {} : { projection: { raw: 0 } }
-      );
+      .findOne({ _id: o_id }, includeRaw ? {} : { projection: { raw: 0 } });
     return serializableMatch(doc) as Match;
   } catch (e) {
     return null;
@@ -278,6 +276,34 @@ export async function getPlayer(steam_id: string, arg: string) {
   } catch (error) {
     console.error(error);
     throw new Error(error);
+  }
+}
+
+export type PlayerName = {
+  name: string;
+  matches: number;
+  firstmatch: string;
+  lastmatch: string;
+};
+
+// Distinct names the player has used in matches, most recently used first.
+export async function getPlayerNames(steamid: string): Promise<PlayerName[]> {
+  try {
+    const client = await clientPromise;
+    const db = client.db();
+    const docs = await db
+      .collection(process.env.DB_COLLECTION)
+      .aggregate(playerNames(steamid))
+      .toArray();
+    return docs.map(doc => ({
+      name: doc._id,
+      matches: doc.matches,
+      firstmatch: doc.firstmatch.toISOString(),
+      lastmatch: doc.lastmatch.toISOString()
+    }));
+  } catch (error) {
+    console.error(error);
+    return [];
   }
 }
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTeamLogo, TeamsMap } from "../../../utils/Utils";
 import Card from "../../../components/ui/card";
+import PlayerNameHistory from "./playerNameHistory";
 
 function getPosColor(pos: string) {
   switch (pos) {
@@ -97,14 +98,25 @@ export default function PlayerCard({
   steamInfo,
   playerPositions,
   playerMatches,
-  teamsMap
+  teamsMap,
+  nameHistory
 }: {
   player: any;
   steamInfo: any;
   playerPositions: any[];
   playerMatches: any[];
   teamsMap: TeamsMap;
+  nameHistory: string[];
 }) {
+  const currentNames = new Set(
+    [player.name, steamInfo.personaname]
+      .filter(Boolean)
+      .map(name => name.trim().toLowerCase())
+  );
+  const previousNames = nameHistory.filter(
+    name => !currentNames.has(name.trim().toLowerCase())
+  );
+
   const posSpecificStats =
     player.saves > player.shotsontarget ? goalkeeperStats : fieldPlayerStats;
 
@@ -141,8 +153,13 @@ export default function PlayerCard({
             </div>
           </div>
           <div className="flex min-w-0 flex-col gap-y-2">
-            <div className="overflow-hidden overflow-ellipsis whitespace-nowrap font-heading text-2xl">
-              {player.name} {isNew && <span title="Nuevo">👶</span>}
+            <div className="flex min-w-0 items-center gap-x-1">
+              <div className="font-heading min-w-0 overflow-hidden overflow-ellipsis whitespace-nowrap text-2xl">
+                {player.name} {isNew && <span title="Nuevo">👶</span>}
+              </div>
+              {previousNames.length > 0 && (
+                <PlayerNameHistory names={previousNames} />
+              )}
             </div>
             <div
               className={`text-neutral-500 dark:text-neutral-400 ${
