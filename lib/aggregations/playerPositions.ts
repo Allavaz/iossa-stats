@@ -34,7 +34,7 @@ export default function playerPositions(steamid: string) {
       }
     },
     {
-      $limit: 3
+      $limit: 2
     }
   ];
 }
