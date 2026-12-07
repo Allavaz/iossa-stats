@@ -2,7 +2,11 @@ import { cache } from "react";
 import clientPromise from "./mongodb";
 import { ObjectId } from "mongodb";
 import { Match, Player } from "../types";
-import { buildTeamsMap, temporadaActual } from "../utils/Utils";
+import {
+  buildTeamsMap,
+  normalizePlayerName,
+  temporadaActual
+} from "../utils/Utils";
 import player from "./aggregations/player";
 import playerNames from "./aggregations/playerNames";
 import playerPositions from "./aggregations/playerPositions";
@@ -295,12 +299,39 @@ export async function getPlayerNames(steamid: string): Promise<PlayerName[]> {
       .collection(process.env.DB_COLLECTION)
       .aggregate(playerNames(steamid))
       .toArray();
-    return docs.map(doc => ({
-      name: doc._id,
-      matches: doc.matches,
-      firstmatch: doc.firstmatch.toISOString(),
-      lastmatch: doc.lastmatch.toISOString()
-    }));
+
+    // The aggregation only trims names, so variants that differ in casing or
+    // inner whitespace ("BR 33" vs "br  33") arrive as separate entries.
+    // Merge them into a single name, keeping the most recently used spelling.
+    const names: PlayerName[] = [];
+    const namesByKey = new Map<string, PlayerName>();
+
+    for (const doc of docs) {
+      const key = normalizePlayerName(doc._id);
+      if (!key) continue;
+
+      const entry = namesByKey.get(key);
+      const firstmatch = doc.firstmatch.toISOString();
+      const lastmatch = doc.lastmatch.toISOString();
+
+      if (entry) {
+        entry.matches += doc.matches;
+        if (firstmatch < entry.firstmatch) entry.firstmatch = firstmatch;
+        if (lastmatch > entry.lastmatch) entry.lastmatch = lastmatch;
+        continue;
+      }
+
+      const name = {
+        name: doc._id.trim().replace(/\s+/g, " "),
+        matches: doc.matches,
+        firstmatch,
+        lastmatch
+      };
+      namesByKey.set(key, name);
+      names.push(name);
+    }
+
+    return names;
   } catch (error) {
     console.error(error);
     return [];

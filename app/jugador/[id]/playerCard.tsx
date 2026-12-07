@@ -1,5 +1,9 @@
 import Link from "next/link";
-import { getTeamLogo, TeamsMap } from "../../../utils/Utils";
+import {
+  getTeamLogo,
+  normalizePlayerName,
+  TeamsMap
+} from "../../../utils/Utils";
 import Card from "../../../components/ui/card";
 import PlayerNameHistory from "./playerNameHistory";
 
@@ -111,10 +115,10 @@ export default function PlayerCard({
   const currentNames = new Set(
     [player.name, steamInfo.personaname]
       .filter(Boolean)
-      .map(name => name.trim().toLowerCase())
+      .map(name => normalizePlayerName(name))
   );
   const previousNames = nameHistory.filter(
-    name => !currentNames.has(name.trim().toLowerCase())
+    name => !currentNames.has(normalizePlayerName(name))
   );
 
   const posSpecificStats =

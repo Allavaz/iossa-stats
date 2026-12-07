@@ -106,6 +106,12 @@ export function filterMethod(filter, row) {
     : true;
 }
 
+// Normalizes a player name so that casing and whitespace differences
+// ("BR 33", "br  33") are treated as the same name.
+export function normalizePlayerName(name: string) {
+  return name.normalize("NFKC").trim().replace(/\s+/g, " ").toLowerCase();
+}
+
 export type TeamsMap = Record<string, TeamDoc>;
 
 export function buildTeamsMap(teams: TeamDoc[]): TeamsMap {
