@@ -1,6 +1,5 @@
 import createJSON from "../../../lib/createJSON";
 import uploadMatch from "../../../lib/uploadMatch";
-import createMatchCard from "../../../lib/createMatchCard";
 import discordPostMatch from "../../../lib/discordPostMatch";
 
 export async function POST(request: Request) {
@@ -12,12 +11,6 @@ export async function POST(request: Request) {
     if (strArr[0] == process.env.KEY) {
       const doc = createJSON(body, strArr[1], null);
       const data = await uploadMatch(doc);
-      createMatchCard({
-        ...data,
-        fecha: data.fecha.toISOString()
-      }).catch((e) =>
-        console.error("(postuploadios) createMatchCard failed:", e)
-      );
       discordPostMatch(data).catch((e) =>
         console.error("(postuploadios) discordPostMatch failed:", e)
       );

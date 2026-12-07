@@ -1,5 +1,4 @@
 import deleteMatch from "../../../lib/deleteMatch";
-import deleteMatchCard from "../../../lib/deleteMatchCard";
 import { isAdmin } from "../../../auth";
 
 export async function POST(request: Request) {
@@ -7,7 +6,6 @@ export async function POST(request: Request) {
   const body = await request.json();
   try {
     await deleteMatch(body.data);
-    deleteMatchCard(body.data._id);
     return new Response("Success!");
   } catch (e) {
     console.error(e);

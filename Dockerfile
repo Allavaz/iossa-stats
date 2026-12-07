@@ -19,6 +19,12 @@ COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
 
+# Next writes at runtime under .next/cache (fetch cache, optimized images) and
+# .next/server/{app,pages} (ISR / "use cache" regeneration). Everything else in
+# /app stays root-owned, so the app code is still immutable at runtime.
+RUN mkdir -p .next/cache .next/server/app .next/server/pages \
+    && chown -R node:node .next
+
 USER node
 EXPOSE 3000
 CMD ["node", "server.js"]
