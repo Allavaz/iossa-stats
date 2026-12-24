@@ -32,7 +32,7 @@ const torneoWeights = {
   "Copa D3": 1,
   "Copa Intrazonal de Oro": 5,
   "Copa Intrazonal de Plata": 3,
-  "Supercopa Casana": 4,
+  "Supercopa IOSSA": 4,
   "Supercopa de Oro": 4
 };
 

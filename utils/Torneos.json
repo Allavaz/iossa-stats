@@ -44,8 +44,8 @@
         "query": "supercopamaster"
       },
       {
-        "torneo": "Supercopa Casana",
-        "query": "supercopacasana"
+        "torneo": "Supercopa IOSSA",
+        "query": "supercopaiossa"
       },
       {
         "torneo": "Copa America",
@@ -134,8 +134,8 @@
         "query": "supercopamaster"
       },
       {
-        "torneo": "Supercopa Casana",
-        "query": "supercopacasana"
+        "torneo": "Supercopa IOSSA",
+        "query": "supercopaiossa"
       },
       {
         "torneo": "Copa America",
@@ -408,8 +408,8 @@
         "challonge": "fvvkwqpp"
       },
       {
-        "torneo": "Supercopa Casana T15",
-        "query": "supercopacasanat15"
+        "torneo": "Supercopa IOSSA T15",
+        "query": "supercopaiossat15"
       }
     ]
   },

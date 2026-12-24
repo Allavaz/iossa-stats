@@ -60,8 +60,6 @@ export function getTournamentIcon(tournament) {
     return "/tournaments/izoro.png";
   } else if (tournament.includes("Copa Intrazonal de Plata")) {
     return "/tournaments/izplata.png";
-  } else if (tournament.includes("Supercopa Casana")) {
-    return "/tournaments/supercopacasana.png";
   } else if (tournament.includes("Supercopa IOSSA")) {
     return "/tournaments/supercopaiossa.png";
   } else if (tournament.includes("Supercopa de Oro")) {
