@@ -94,6 +94,10 @@
       {
         "torneo": "Copa Intrazonal de Plata",
         "query": "izplata"
+      },
+      {
+        "torneo": "Supercopa de Oro",
+        "query": "supercopaoro"
       }
     ]
   },

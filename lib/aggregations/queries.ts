@@ -36,6 +36,7 @@ function getRegex(arg: string) {
   const copadelsurregex = /^copadelsurt([0-9]+)/i;
   const izororegex = /^izorot([0-9]+)/i;
   const izplataregex = /^izplatat([0-9]+)/i;
+  const supercopaororegex = /^supercopaorot([0-9]+)/i;
 
   if (tempregex.test(arg)) {
     const match = arg.match(tempregex);
@@ -173,6 +174,11 @@ function getRegex(arg: string) {
     return { $regex: "Copa Intrazonal de Oro" };
   } else if (arg === "izplata") {
     return { $regex: "Copa Intrazonal de Plata" };
+  } else if (arg === "supercopaoro") {
+    return { $regex: "Supercopa de Oro" };
+  } else if (supercopaororegex.test(arg)) {
+    const match = arg.match(supercopaororegex);
+    return { $regex: "Supercopa de Oro T" + match[1] + "$" };
   }
 }
 
