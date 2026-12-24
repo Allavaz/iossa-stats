@@ -11,27 +11,29 @@ import Card from "../../components/ui/card";
 export const dynamic = "force-dynamic";
 
 const torneoWeights = {
-  "Liga D1": 5,
-  "Liga D2": 3,
+  "Liga D1": 6,
+  "Liga D2": 4,
   "Liga D3": 2,
   "Liga D4": 1,
-  "Copa Master": 4,
-  "Copa valencARc": 4,
-  "Copa Maradei": 5,
+  "Copa Master": 3,
+  "Copa valencARc": 6,
+  "Copa Maradei": 6,
   "Recopa Master": 3,
   "Recopa Maradei": 3,
   "Supercopa Master": 3,
   "Copa del Sur": 4,
   "Copa Gubero": 4,
   "Liga Master": 3,
-  "Division de Honor": 3,
-  "Superliga D1": 4,
+  "Division de Honor": 4,
+  "Superliga D1": 5,
   "Liga Zero": 1,
-  "Copa D1": 4,
-  "Copa D2": 3,
-  "Copa D3": 2,
-  "Copa Intrazonal de Oro": 4,
-  "Copa Intrazonal de Plata": 3
+  "Copa D1": 3,
+  "Copa D2": 2,
+  "Copa D3": 1,
+  "Copa Intrazonal de Oro": 5,
+  "Copa Intrazonal de Plata": 3,
+  "Supercopa Casana": 4,
+  "Supercopa de Oro": 4
 };
 
 export const metadata = {
@@ -87,7 +89,10 @@ function addScore(teams) {
 }
 
 export default async function Palmares() {
-  const [palmaresData, teamsMap] = await Promise.all([getPalmares(), getTeamsMap()]);
+  const [palmaresData, teamsMap] = await Promise.all([
+    getPalmares(),
+    getTeamsMap()
+  ]);
   let palmares = addScore(palmaresData);
   palmares.sort(sortTeams);
 
@@ -99,7 +104,7 @@ export default async function Palmares() {
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <Link
               href={`/equipo/${item._id}`}
-              className="flex items-center gap-4 font-heading text-2xl"
+              className="font-heading flex items-center gap-4 text-2xl"
             >
               <img
                 className="h-28"
