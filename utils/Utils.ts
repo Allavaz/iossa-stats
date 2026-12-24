@@ -56,8 +56,16 @@ export function getTournamentIcon(tournament) {
     return "/tournaments/copavalencarc.png";
   } else if (tournament.includes("Liga Zero")) {
     return "/tournaments/ligazero.png";
+  } else if (tournament.includes("Copa Intrazonal de Oro")) {
+    return "/tournaments/izoro.png";
+  } else if (tournament.includes("Copa Intrazonal de Plata")) {
+    return "/tournaments/izplata.png";
   } else if (tournament.includes("Supercopa Casana")) {
     return "/tournaments/supercopacasana.png";
+  } else if (tournament.includes("Supercopa IOSSA")) {
+    return "/tournaments/supercopaiossa.png";
+  } else if (tournament.includes("Supercopa de Oro")) {
+    return "/tournaments/supercopaoro.png";
   } else {
     return "/logo-solo.png";
   }
