@@ -6,7 +6,9 @@ import {
   getTeamPlayers,
   getTeamRivals,
   getTeamStats,
-  getTeamsMap
+  getTeamTournaments,
+  getTeamsMap,
+  getTournamentPosition
 } from "../../../lib/getFromDB";
 import { getSteamInfo } from "../../../lib/getFromSteam";
 import { getTeamLogo, temporadaActual } from "../../../utils/Utils";
@@ -17,6 +19,7 @@ import TeamAsistidores from "./teamAsistidores";
 import TeamCard from "./teamCard";
 import TeamGoleadores from "./teamGoleadores";
 import TeamHistoricos from "./teamHistoricos";
+import TeamLigas from "./teamLigas";
 import TeamMatches from "./teamMatches";
 import TeamRivals from "./teamRivals";
 import TeamDefensores from "./teamDefensores";
@@ -42,6 +45,7 @@ export default async function EquipoPage(props) {
     rivals,
     stats,
     palmares,
+    teamTournaments,
     teamsMap
   ] = await Promise.all([
     getTeamMatches(teamName, "all"),
@@ -55,16 +59,38 @@ export default async function EquipoPage(props) {
     getTeamRivals(teamName),
     getTeamStats(teamName, "all"),
     getPalmares(teamName),
+    getTeamTournaments(teamName),
     getTeamsMap()
   ]);
 
   if (matches.length === 0) return notFound();
 
-  for (const data of [matches, allPlayers, roster, rosterInfo, rivals, stats]) {
+  for (const data of [
+    matches,
+    allPlayers,
+    roster,
+    rosterInfo,
+    rivals,
+    stats,
+    teamTournaments
+  ]) {
     if (!data) return notFound();
   }
 
   const teamLogo = getTeamLogo(teamName, teamsMap);
+
+  const leagueTournaments = teamTournaments.filter(
+    tournament =>
+      /liga|division/i.test(tournament._id) &&
+      !/playoff/i.test(tournament._id) &&
+      !/grupo/i.test(tournament._id) &&
+      !/desempate/i.test(tournament._id) &&
+      !/promoción/i.test(tournament._id)
+  );
+
+  for (const tournament of leagueTournaments) {
+    tournament.position = await getTournamentPosition(teamName, tournament._id);
+  }
 
   for (const player of roster) {
     const playerInfo = rosterInfo.find(
@@ -89,6 +115,9 @@ export default async function EquipoPage(props) {
       {palmares.length > 0 && <Palmares palmares={palmares} />}
       {roster.length > 0 && <Roster roster={roster} />}
       <div className="flex flex-wrap justify-center gap-4">
+        <div className="max-w-xl grow overflow-x-auto">
+          <TeamLigas tournaments={leagueTournaments.filter(t => t.position)} />
+        </div>
         <div className="max-w-xl grow overflow-x-auto">
           <TeamHistoricos players={allPlayers} />
         </div>
